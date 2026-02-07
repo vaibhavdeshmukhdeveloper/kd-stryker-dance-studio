@@ -1,23 +1,89 @@
+---
+const { title = "KD Stryker Dance Studio" } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="keywords"
+      content="dance classes, hip hop dance, kids dance classes, dance studio near me"
+    />
+    <meta name="author" content="KD Stryker Dance Studio" />
+    <meta property="og:title" content="KD Stryker Dance Studio" />
+    <meta
+      property="og:description"
+      content="Professional dance training for kids, teens, and adults."
+    />
+    <meta property="og:type" content="website" />
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+    <title>{title}</title>
+    <meta
+      name="description"
+      content="Professional dance classes for kids, teens and adults. Hip-hop, freestyle and more at KD Stryker Dance Studio."
+    />
+
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <slot />
+
+    <a
+      href="https://wa.me/919516688831"
+      class="whatsapp"
+      target="_blank"
+      aria-label="Chat on WhatsApp"
+    >
+      💬
+    </a>
+  </body>
+
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --bg-alt: #1a1a1a;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --accent: #ff2e2e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #25d366;
+      color: #000;
+      font-size: 22px;
+      padding: 14px 16px;
+      border-radius: 50%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 50;
+    }
+  </style>
+</html>

@@ -1,11 +1,146 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="KD Stryker Dance Studio">
+  <Header />
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Move with Confidence.<br />Dance with Power.</h1>
+    <p>
+      Professional dance training for kids, teens, and adults in a high-energy,
+      disciplined environment.
+    </p>
+
+    <div class="actions">
+      <a href="/classes" class="btn primary">Join a Class</a>
+      <a
+        href="https://wa.me/919516688831"
+        target="_blank"
+        class="btn outline"
+      >
+        WhatsApp Us
+      </a>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why">
+    <h2>Why Choose Us</h2>
+
+    <div class="grid">
+      <div>Experienced Instructors</div>
+      <div>All Age Groups</div>
+      <div>Performance Training</div>
+      <div>Positive & Safe Environment</div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+ <section class="videos">
+  <h2>Watch Our Dancers</h2>
+
+  <div class="video-grid">
+    <iframe
+      loading="lazy"
+      src="https://www.youtube.com/embed/P03mNnUGUpE"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+
+    <iframe
+      loading="lazy"
+      src="https://www.youtube.com/embed/9gZ21v1B-4U"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+</section>
+
+
+  <!-- LOCATION -->
+  <section class="location">
+    <h2>Visit Our Studio</h2>
+
+    <iframe
+      loading="lazy"
+      src="https://www.google.com/maps?q=KD+Stryker+Dance+Studio&output=embed"
+    ></iframe>
+  </section>
 </Layout>
+
+<style>
+  section {
+    padding: 64px 20px;
+  }
+
+  h1,
+  h2 {
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 2px;
+  }
+
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .hero p {
+    max-width: 520px;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 14px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .primary {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .outline {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+
+  .why .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .why .grid div {
+    background: var(--bg-alt);
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .video-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  iframe {
+    width: 100%;
+    height: 220px;
+    border: 0;
+    border-radius: 8px;
+  }
+</style>

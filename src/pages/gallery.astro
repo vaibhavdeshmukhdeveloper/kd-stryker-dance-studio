@@ -1,0 +1,123 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+
+/*
+  HOW TO USE:
+  1. Open an Instagram post
+  2. Right click image → "Copy image address"
+  3. Paste image + post URL below
+*/
+
+const posts = [
+  {
+    image: "/images/insta1.jpg",
+    url: "https://www.instagram.com/p/DHQV9UDsXm1/",
+  },
+  {
+    image: "/images/insta2.jpg",
+    url: "https://www.instagram.com/p/DJjehVLMaCG/",
+  },
+  {
+    image: "/images/insta3.jpg",
+    url: "https://www.instagram.com/p/DOV3SRUDtDq/",
+  },
+  {
+    image: "/images/insta4.jpg",
+    url: "https://www.instagram.com/p/DUcB3EjDKwn/",
+  },
+  {
+    image: "/images/insta5.jpg",
+    url: "https://www.instagram.com/p/DUZ4pA2DIVJ/",
+  },
+  {
+    image: "/images/insta6.jpg",
+    url: "https://www.instagram.com/p/DUOJEZ7jEIW/",
+  },
+];
+---
+
+<Layout title="Gallery | KD Stryker Dance Studio">
+  <Header />
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Gallery</h1>
+    <p>Moments from our classes, rehearsals, and performances.</p>
+
+    <a
+      href="https://www.instagram.com/kd.stryker_dance_studio/"
+      target="_blank"
+      class="profile-link"
+    >
+      Follow us on Instagram →
+    </a>
+  </section>
+
+  <!-- GRID -->
+  <section class="gallery">
+    <div class="grid">
+      {posts.map((post) => (
+        <a
+          href={post.url}
+          target="_blank"
+          rel="noopener"
+          class="item"
+        >
+          <img
+            src={post.image}
+            alt="Dance class at KD Stryker Dance Studio"
+            loading="lazy"
+          />
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  section {
+    padding: 64px 20px;
+  }
+
+  h1 {
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 2px;
+  }
+
+  .hero p {
+    color: var(--muted);
+    margin: 8px 0 20px;
+  }
+
+  .profile-link {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Gallery Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    aspect-ratio: 1 / 1;
+    background: #111;
+  }
+
+  .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .item:hover img {
+    transform: scale(1.05);
+  }
+</style>

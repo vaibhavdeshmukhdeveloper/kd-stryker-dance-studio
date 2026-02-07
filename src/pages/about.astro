@@ -1,0 +1,211 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+---
+
+<Layout title="About Us | KD Stryker Dance Studio">
+  <Header />
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>About KD Stryker</h1>
+    <p>
+      A dedicated dance studio focused on quality training, discipline, and
+      personal growth through dance.
+    </p>
+  </section>
+
+  <!-- STORY -->
+  <section class="story">
+    <h2>Our Story</h2>
+    <p>
+      KD Stryker Dance Studio was founded with a clear goal — to create a safe,
+      positive, and professional space where students can learn dance with
+      confidence and discipline.
+    </p>
+
+    <p>
+      We believe dance is not just about movement. It builds focus, self-belief,
+      teamwork, and expression. Our classes are structured, age-appropriate, and
+      designed to help every student grow at their own pace.
+    </p>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <h2>What We Stand For</h2>
+
+    <div class="grid">
+      <div>
+        <h3>Discipline & Structure</h3>
+        <p>
+          Classes are well-organized with clear routines, ensuring consistent
+          progress.
+        </p>
+      </div>
+
+      <div>
+        <h3>Positive Environment</h3>
+        <p>
+          We maintain a respectful and encouraging space for all age groups.
+        </p>
+      </div>
+
+      <div>
+        <h3>Skill-Based Training</h3>
+        <p>
+          Focus on strong foundations, technique, musicality, and performance.
+        </p>
+      </div>
+
+      <div>
+        <h3>Confidence Building</h3>
+        <p>
+          Students gain stage presence, self-expression, and self-belief.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORS -->
+  <section class="instructors">
+    <h2>Our Instructor</h2>
+
+    <div class="profile">
+      <div class="photo">
+        <!-- Optional: add instructor image -->
+        <div class="placeholder">Photo</div>
+      </div>
+
+      <div class="bio">
+        <h3>Founder & Lead Instructor</h3>
+        <p>
+          Trained in multiple dance styles with experience in teaching students
+          across different age groups. Known for maintaining discipline while
+          keeping classes energetic and engaging.
+        </p>
+
+        <p>
+          Actively involved in performances, choreography, and continuous
+          learning to stay updated with modern dance trends.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-strip">
+    <h2>Thinking About Joining?</h2>
+    <p>Talk to us to find the right class for you or your child.</p>
+
+    <a
+      href="https://wa.me/919516688831"
+      target="_blank"
+      class="big-cta"
+    >
+      Message Us on WhatsApp
+    </a>
+  </section>
+</Layout>
+
+<style>
+  section {
+    padding: 64px 20px;
+    max-width: 900px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 2px;
+  }
+
+  .hero p {
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Story */
+  .story p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 12px;
+  }
+
+  /* Values */
+  .values .grid {
+    display: grid;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .values h3 {
+    font-size: 20px;
+  }
+
+  .values p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* Instructor */
+  .profile {
+    display: grid;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .photo .placeholder {
+    background: var(--bg-alt);
+    height: 220px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+  }
+
+  .bio p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 12px;
+  }
+
+  /* CTA */
+  .cta-strip {
+    text-align: center;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 46, 46, 0.15),
+      rgba(255, 46, 46, 0.05)
+    );
+    border-radius: 16px;
+    margin: 64px auto;
+  }
+
+  .cta-strip p {
+    color: var(--muted);
+    margin: 8px 0 24px;
+  }
+
+  .big-cta {
+    display: inline-block;
+    padding: 16px 28px;
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    border-radius: 6px;
+  }
+
+  @media (min-width: 768px) {
+    .values .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .profile {
+      grid-template-columns: 1fr 2fr;
+      align-items: center;
+    }
+  }
+</style>
