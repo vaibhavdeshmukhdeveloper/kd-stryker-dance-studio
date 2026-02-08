@@ -48,17 +48,39 @@ const isActive = (path: string): boolean => {
     </nav>
 </header>
 
-<script lang="ts">
-    const button = document.querySelector<HTMLButtonElement>(".hamburger");
-    const mobileNav = document.querySelector<HTMLElement>(".mobile");
+<script>
+  const button = document.querySelector(".hamburger");
+  const mobileNav = document.querySelector(".mobile") as HTMLElement;
 
-    if (button && mobileNav) {
-        button.addEventListener("click", () => {
-            const isOpen = button.ariaExpanded === "true";
-            button.ariaExpanded = String(!isOpen);
-            mobileNav.hidden = isOpen;
-        });
-    }
+  if (button && mobileNav) {
+    // Ensure the mobileNav is hidden initially using display
+    mobileNav.style.display = "none";
+
+    button.addEventListener("click", () => {
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      
+      console.log("Hamburger button clicked, isOpen:", isOpen); // Debug log
+
+      button.setAttribute("aria-expanded", String(!isOpen)); // Toggle aria-expanded
+
+      // Toggle visibility using display instead of hidden
+      mobileNav.style.display = isOpen ? "none" : "block"; // Show or hide menu based on isOpen
+
+      // Debugging the visibility after click
+      console.log("mobileNav display:", mobileNav.style.display);
+    });
+
+    // Close menu when a link is clicked
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        button.setAttribute("aria-expanded", "false"); // Ensure aria-expanded is false
+        mobileNav.style.display = "none"; // Hide the menu when a link is clicked
+
+        // Debugging the visibility after closing the menu
+        console.log("Link clicked, mobileNav display:", mobileNav.style.display);
+      });
+    });
+  }
 </script>
 
 <style>
